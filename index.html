@@ -1,190 +1,768 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StyleVault — Virtual Wardrobe Organizer</title>
-    <!-- Working Bootstrap 5.3.3 CSS -->
+
+    <title>StyleVault - Virtual Wardrobe Organizer</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Working Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cloudflare.com">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Navbar */
+
+        .navbar-brand {
+            background-color: #ffc107;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-weight: bold;
+        }
+
+        /* Hero Section with Fashion Background Image */
+
+        .hero {
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.72),
+                    rgba(255,255,255,0.72)
+                ),
+                url("https://www.anyeshop.com/public/uploads/all/9VajnuHDv2v6K5eGG0CdcZTf9gJMGWrY2E9nqHKC.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            min-height: 450px;
+            padding: 70px 0;
+        }
+
+        .hero h1 {
+            color: #171717;
+        }
+
+        /* Cards */
+
         .service-card {
             background-color: #f8f9fa;
-            border-radius: 1rem;
-            transition: transform 0.2s ease;
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+            height: 100%;
         }
+
         .service-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
         }
-        .closet-img {
-            height: 200px;
-            object-fit: cover;
+
+        .closet-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            background: #fff;
         }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        /* Buttons */
+
+        .yellow-btn {
+            background-color: #ffc107;
+            border: none;
+            font-weight: bold;
+        }
+
+        .yellow-btn:hover {
+            background-color: #e0a800;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: #171717;
+            color: white;
+            padding: 30px 0;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                padding: 45px 0;
+                min-height: 400px;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+        }
+
     </style>
 </head>
 
 <body>
-    <!-- Navbar (Same structure as your Rapido Clone) -->
+
+    <!-- NAVBAR -->
+
     <header>
+
         <nav class="navbar navbar-expand-md bg-white shadow-sm sticky-top">
+
             <div class="container">
-                <a class="navbar-brand bg-warning fw-bolder px-3 rounded-pill" href="#"
-                    style="font-family: 'Comic Sans MS', cursive, sans-serif;">StyleVault</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+
+                <a class="navbar-brand" href="#">StyleVault</a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="collapse navbar-collapse d-md-flex justify-content-center" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-0 mb-2 mb-md-0 align-items-md-center">
+
+                <div class="collapse navbar-collapse justify-content-center"
+                    id="navbarMenu">
+
+                    <ul class="navbar-nav align-items-md-center">
+
                         <li class="nav-item">
-                            <a class="nav-link active me-3" aria-current="page" href="#">Home</a>
+                            <a class="nav-link me-3" href="#">Home</a>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link me-3" href="#categories">Categories</a>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link me-3" href="#my-closet">My Closet</a>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link me-3" href="#features">Features</a>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link me-3" href="#outfit-planner">Outfit Planner</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link me-3" href="#contact">Contact Us</a>
+                            <a class="nav-link me-3" href="#contact">Contact</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link bg-black text-white px-4" style="border-radius: 25px 25px 0px 25px;"
+                            <a class="btn btn-dark rounded-pill px-4"
                                 href="#my-closet">Open Closet</a>
                         </li>
+
                     </ul>
+
                 </div>
+
             </div>
+
         </nav>
+
     </header>
 
-    <!-- Hero Section (Left Quick-Add Form + Right Banner Image) -->
-    <div class="container-fluid p-4 p-md-5" style="background-color: aliceblue;">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
         <div class="container">
-            <div class="row align-items-center g-4">
-                <div class="col-12 col-md-6">
-                    <h1 class="fw-bolder display-5">Your Smart</h1>
-                    <h1 class="fw-bolder display-5">Virtual Wardrobe</h1>
-                    <p class="fs-4 text-secondary">Organize your clothes, mix &amp; match outfits effortlessly</p>
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h1 class="display-4 fw-bold">
+                        Your Smart
+                    </h1>
+
+                    <h1 class="display-4 fw-bold">
+                        Virtual Wardrobe
+                    </h1>
+
+                    <p class="fs-5 text-secondary">
+                        Organize your clothes, mix and match outfits effortlessly.
+                    </p>
+
+                    <!-- Quick Add Form -->
 
                     <form id="quickAddForm">
-                        <!-- Clothing Item Name -->
-                        <div class="input-group input-group-lg mb-3">
-                            <span class="input-group-text bg-white border-end-0">
-                                <i class="fa-solid fa-shirt text-dark"></i>
-                            </span>
-                            <input type="text" id="itemNameInput" class="form-control border-start-0"
-                                placeholder="Enter Clothing Item (e.g., White Cotton Shirt)" required>
+
+                        <div class="mb-3">
+
+                            <input type="text"
+                                id="itemNameInput"
+                                class="form-control form-control-lg"
+                                placeholder="Enter clothing item"
+                                required>
+
                         </div>
 
-                        <!-- Category & Occasion -->
-                        <div class="input-group input-group-lg mb-3">
-                            <span class="input-group-text bg-white border-end-0">
-                                <i class="fa-solid fa-tags text-dark"></i>
-                            </span>
-                            <select id="itemCategoryInput" class="form-select border-start-0">
-                                <option value="Tops">Category: Tops &amp; Shirts</option>
-                                <option value="Bottoms">Category: Jeans &amp; Trousers</option>
-                                <option value="Ethnic">Category: Ethnic &amp; Festive</option>
-                                <option value="Footwear">Category: Footwear</option>
-                                <option value="Accessories">Category: Bags &amp; Accessories</option>
-                                <option value="Outerwear">Category: Jackets &amp; Winterwear</option>
+                        <div class="mb-3">
+
+                            <select id="itemCategoryInput"
+                                class="form-select form-select-lg">
+
+                                <option value="Tops">Tops & Shirts</option>
+
+                                <option value="Bottoms">Jeans & Trousers</option>
+
+                                <option value="Ethnic">Ethnic Wear</option>
+
+                                <option value="Footwear">Footwear</option>
+
+                                <option value="Accessories">Accessories</option>
+
+                                <option value="Outerwear">Jackets & Winterwear</option>
+
                             </select>
+
                         </div>
 
-                        <!-- Submit Button -->
-                        <div class="input-group input-group-lg mb-3">
-                            <input type="submit" value="Add to Wardrobe" class="form-control bg-warning fw-bolder">
-                        </div>
+                        <button type="submit"
+                            class="btn yellow-btn btn-lg w-100">
+
+                            <i class="fa-solid fa-plus"></i>
+                            Add to Wardrobe
+
+                        </button>
+
                     </form>
+
                 </div>
 
-                <div class="col-12 col-md-6 text-center">
-                    <img src="https://unsplash.com"
-                        class="img-fluid w-100 rounded-4 shadow" alt="Organized Virtual Wardrobe Banner">
-                </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Section 2: Wardrobe Categories (6-Card Grid matching "Our Services") -->
-    <div id="categories" class="container p-4 p-md-5">
-        <h1 class="fw-bolder mb-5">Wardrobe Categories</h1>
+        </div>
+
+    </section>
+
+
+    <!-- WARDROBE CATEGORIES -->
+
+    <section id="categories" class="container py-5">
+
+        <h2 class="section-title">Wardrobe Categories</h2>
+
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Tops &amp; Shirts</h4>
-                        <p class="text-muted mb-0">Casual tees, formal shirts &amp; blouses</p>
-                    </div>
-                    <i class="fa-solid fa-shirt fa-3x text-warning"></i>
-                </div>
-            </div>
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Bottoms</h4>
-                        <p class="text-muted mb-0">Jeans, trousers, skirts &amp; palazzos</p>
-                    </div>
-                    <i class="fa-solid fa-person-walking fa-3x text-warning"></i>
-                </div>
-            </div>
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Ethnic Wear</h4>
-                        <p class="text-muted mb-0">Kurtis, sarees &amp; festive outfits</p>
-                    </div>
-                    <i class="fa-solid fa-gem fa-3x text-warning"></i>
-                </div>
-            </div>
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Footwear</h4>
-                        <p class="text-muted mb-0">Sneakers, heels, flats &amp; formal shoes</p>
-                    </div>
-                    <i class="fa-solid fa-shoe-prints fa-3x text-warning"></i>
-                </div>
-            </div>
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Travel &amp; Vacation</h4>
-                        <p class="text-muted mb-0">Pre-packed trip checklists &amp; looks</p>
-                    </div>
-                    <i class="fa-solid fa-suitcase-rolling fa-3x text-warning"></i>
-                </div>
-            </div>
-            <div class="col">
-                <div class="service-card p-4 h-100 d-flex align-items-center justify-content-between shadow-sm">
-                    <div>
-                        <h4 class="fw-bold">Accessories</h4>
-                        <p class="text-muted mb-0">Watches, handbags, belts &amp; scarves</p>
-                    </div>
-                    <i class="fa-solid fa-bag-shopping fa-3x text-warning"></i>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Interactive My Closet Display -->
-    <div id="my-closet" class="container pb-5 px-4 px-md-5">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-            <h2 class="fw-bolder mb-0">My Saved Closet</h2>
-            <div class="btn-group flex-wrap" role="group">
-                <button class="btn btn-dark active" onclick="filterCloset('All', this)">All</button>
-                <button class="btn btn-outline-dark" onclick="filterCloset('Tops', this)">Tops</button>
-                <button class="btn btn-outline-dark" onclick="filterCloset('Bottoms', this)">Bottoms</button>
-                <button class="btn btn-outline-dark" onclick="filterCloset('Ethnic', this)">Ethnic</button>
-                <button class="btn btn-outline-dark" onclick="filterCloset('Footwear', this)">Footwear</button>
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Tops & Shirts</h5>
+                        <p class="text-muted mb-0">Casual tees and formal shirts</p>
+                    </div>
+
+                    <i class="fa-solid fa-shirt fa-2x text-warning"></i>
+
+                </div>
+
             </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Bottoms</h5>
+                        <p class="text-muted mb-0">Jeans, trousers and skirts</p>
+                    </div>
+
+                    <i class="fa-solid fa-person-walking fa-2x text-warning"></i>
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Ethnic Wear</h5>
+                        <p class="text-muted mb-0">Kurtis, sarees and festive wear</p>
+                    </div>
+
+                    <i class="fa-solid fa-gem fa-2x text-warning"></i>
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Footwear</h5>
+                        <p class="text-muted mb-0">Sneakers, heels and flats</p>
+                    </div>
+
+                    <i class="fa-solid fa-shoe-prints fa-2x text-warning"></i>
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Travel & Vacation</h5>
+                        <p class="text-muted mb-0">Travel outfits and checklists</p>
+                    </div>
+
+                    <i class="fa-solid fa-suitcase fa-2x text-warning"></i>
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="fw-bold">Accessories</h5>
+                        <p class="text-muted mb-0">Watches, bags and belts</p>
+                    </div>
+
+                    <i class="fa-solid fa-bag-shopping fa-2x text-warning"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY SAVED CLOSET -->
+
+    <section id="my-closet" class="container py-5">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+
+            <h2 class="fw-bold">My Saved Closet</h2>
+
+            <div class="btn-group flex-wrap">
+
+                <button class="btn btn-dark"
+                    onclick="filterCloset('All')">All</button>
+
+                <button class="btn btn-outline-dark"
+                    onclick="filterCloset('Tops')">Tops</button>
+
+                <button class="btn btn-outline-dark"
+                    onclick="filterCloset('Bottoms')">Bottoms</button>
+
+                <button class="btn btn-outline-dark"
+                    onclick="filterCloset('Ethnic')">Ethnic</button>
+
+                <button class="btn btn-outline-dark"
+                    onclick="filterCloset('Footwear')">Footwear</button>
+
+            </div>
+
+        </div>
+
+        <div id="closetItems" class="row g-3">
+
+            <div class="col-12 text-center text-muted">
+
+                Your wardrobe is empty. Add your first clothing item!
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section id="features" class="container py-5">
+
+        <h2 class="section-title">Our Features</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="service-card text-center">
+
+                    <i class="fa-solid fa-shirt fa-3x text-warning mb-3"></i>
+
+                    <h5>Wardrobe Management</h5>
+
+                    <p>Organize all your clothing items in one place.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="service-card text-center">
+
+                    <i class="fa-solid fa-filter fa-3x text-warning mb-3"></i>
+
+                    <h5>Category Filtering</h5>
+
+                    <p>Find your clothes easily using categories.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="service-card text-center">
+
+                    <i class="fa-solid fa-heart fa-3x text-warning mb-3"></i>
+
+                    <h5>Smart Organization</h5>
+
+                    <p>Keep your wardrobe organized and accessible.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUTFIT PLANNER -->
+
+    <section id="outfit-planner" class="container py-5">
+
+        <h2 class="section-title">Outfit Planner</h2>
+
+        <div class="service-card">
+
+            <h5 class="fw-bold">Plan Your Outfit</h5>
+
+            <p class="text-muted">
+                Select an occasion and add your outfit idea.
+            </p>
+
+            <form id="outfitForm">
+
+                <div class="mb-3">
+
+                    <select id="occasion" class="form-select">
+
+                        <option value="Casual">Casual</option>
+
+                        <option value="Office">Office</option>
+
+                        <option value="Party">Party</option>
+
+                        <option value="Wedding">Wedding</option>
+
+                        <option value="Travel">Travel</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <input type="text"
+                        id="outfitName"
+                        class="form-control"
+                        placeholder="Enter your outfit idea"
+                        required>
+
+                </div>
+
+                <button class="btn yellow-btn" type="submit">
+                    Save Outfit
+                </button>
+
+            </form>
+
+            <div id="outfitResult" class="mt-3"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="container py-5">
+
+        <div class="service-card text-center">
+
+            <h2 class="fw-bold">Contact Us</h2>
+
+            <p class="text-muted">
+                Thank you for choosing StyleVault!
+            </p>
+
+            <p>
+                Organize your wardrobe and discover your style.
+            </p>
+
+            <a href="mailto:stylevault@example.com"
+                class="btn btn-dark rounded-pill px-4">
+
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="text-center">
+
+        <div class="container">
+
+            <h4 class="fw-bold">StyleVault</h4>
+
+            <p>Your Smart Virtual Wardrobe Organizer</p>
+
+            <p class="mb-0">
+                &copy; 2026 StyleVault. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Load Saved Wardrobe
+
+        let wardrobe = JSON.parse(localStorage.getItem("wardrobe")) || [];
+
+
+        // Add Clothing Item
+
+        document.getElementById("quickAddForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("itemNameInput").value.trim();
+
+            let category = document.getElementById("itemCategoryInput").value;
+
+            if (name === "") {
+                return;
+            }
+
+            let item = {
+                id: Date.now(),
+                name: name,
+                category: category
+            };
+
+            wardrobe.push(item);
+
+            saveWardrobe();
+
+            this.reset();
+
+            displayCloset("All");
+
+            alert("Clothing item added successfully!");
+
+        });
+
+
+        // Save Wardrobe Data
+
+        function saveWardrobe() {
+
+            localStorage.setItem("wardrobe", JSON.stringify(wardrobe));
+
+        }
+
+
+        // Escape User Input
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, function(char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+
+            });
+
+        }
+
+
+        // Display Closet Items
+
+        function displayCloset(category) {
+
+            let container = document.getElementById("closetItems");
+
+            container.innerHTML = "";
+
+            let filteredItems = category === "All"
+                ? wardrobe
+                : wardrobe.filter(item => item.category === category);
+
+            if (filteredItems.length === 0) {
+
+                container.innerHTML = `
+                    <div class="col-12 text-center text-muted">
+                        No clothing items found.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            filteredItems.forEach(item => {
+
+                container.innerHTML += `
+
+                    <div class="col-md-4">
+
+                        <div class="closet-card shadow-sm">
+
+                            <h5 class="fw-bold">
+                                ${escapeHTML(item.name)}
+                            </h5>
+
+                            <span class="badge bg-warning text-dark">
+                                ${escapeHTML(item.category)}
+                            </span>
+
+                            <br>
+
+                            <button class="btn btn-sm btn-danger mt-3"
+                                onclick="deleteItem(${item.id})">
+
+                                <i class="fa-solid fa-trash"></i>
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+
+        // Filter Closet
+
+        function filterCloset(category) {
+
+            displayCloset(category);
+
+        }
+
+
+        // Delete Clothing Item
+
+        function deleteItem(id) {
+
+            if (confirm("Are you sure you want to delete this item?")) {
+
+                wardrobe = wardrobe.filter(item => item.id !== id);
+
+                saveWardrobe();
+
+                displayCloset("All");
+
+            }
+
+        }
+
+
+        // Outfit Planner
+
+        let outfits = JSON.parse(localStorage.getItem("outfits")) || [];
+
+        document.getElementById("outfitForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let occasion = document.getElementById("occasion").value;
+
+            let outfitName = document.getElementById("outfitName").value.trim();
+
+            if (outfitName === "") {
+                return;
+            }
+
+            outfits.push({
+                occasion: occasion,
+                name: outfitName
+            });
+
+            localStorage.setItem("outfits", JSON.stringify(outfits));
+
+            document.getElementById("outfitResult").innerHTML =
+                "<p class='text-success fw-bold'>Outfit saved successfully!</p>";
+
+            this.reset();
+
+        });
+
+
+        // Load Wardrobe When Page Opens
+
+        displayCloset("All");
+
+    </script>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
